@@ -1,0 +1,31 @@
+{
+  "$comment": "Shared cross-validation instances for the JS core and the Python reference. Each scenario runs once per method (bt, mrv, fc, mac, ac3, minconflicts); seed drives min-conflicts, budget bounds the tree-search methods, maxSteps caps the recorded trace window, maxIter bounds local search.",
+  "australia": {
+    "problem": "australia", "seed": 7, "maxSteps": 10000, "maxIter": 2000, "budget": 50000,
+    "$note": "the classic 7-region map colouring with 3 colours; every method solves it instantly, which makes it the cleanest place to watch WHAT each method does differently (raw checks vs prunes)"
+  },
+  "queens-4": {
+    "problem": "queens", "size": 4, "seed": 7, "maxSteps": 10000, "maxIter": 2000, "budget": 50000,
+    "$note": "the smallest non-trivial board; 2 solutions exist and chronological backtracking needs only 8 assignments"
+  },
+  "queens-6": {
+    "problem": "queens", "size": 6, "seed": 7, "maxSteps": 10000, "maxIter": 2000, "budget": 50000,
+    "$note": "the local-search trap: min-conflicts with seed 7 plateaus for all 2000 iterations while every complete method solves the board"
+  },
+  "queens-8": {
+    "problem": "queens", "size": 8, "seed": 7, "maxSteps": 10000, "maxIter": 2000, "budget": 50000,
+    "$note": "the classic: plain backtracking needs 113 assignments and 105 backtracks, MAC needs 14 assignments and 1; min-conflicts repairs it in 431 iterations"
+  },
+  "sudoku-easy": {
+    "problem": "sudoku", "puzzle": "easy", "seed": 7, "maxSteps": 10000, "maxIter": 2000, "budget": 50000,
+    "$note": "52 givens: a single AC-3 pass alone collapses every domain to one value (232 prunes) — inference, not search, solves this puzzle"
+  },
+  "sudoku-medium": {
+    "problem": "sudoku", "puzzle": "medium", "seed": 7, "maxSteps": 10000, "maxIter": 2000, "budget": 50000,
+    "$note": "36 givens: chronological backtracking still finishes (2688 assignments, 2607 backtracks) while MRV without inference exhausts the 50000-assignment budget"
+  },
+  "sudoku-hard": {
+    "problem": "sudoku", "puzzle": "hard", "seed": 7, "maxSteps": 10000, "maxIter": 2000, "budget": 50000,
+    "$note": "30 givens carved top-down: the static order is blind (empty top rows), so bt and mrv both hit the budget cap while fc and mac still solve with ~85 assignments"
+  }
+}
