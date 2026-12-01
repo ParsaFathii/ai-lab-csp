@@ -126,7 +126,7 @@ Each arc re-enters the queue at most d times and each revise tests at most d² p
 One "Solve" click travels this path:
 
 1. The UI builds a scenario from the settings: problem, size/level, solver, seed 7, a 10,000-event trace window, a 2,000-step local-search cap and the 50,000-assignment budget.
-2. The JS core builds the problem (variables, domains, neighbours) and runs the chosen method to completion, recording one trace event per state change: assign, prune, restore, unassign, back and hop.
+2. The JS core builds the problem (variables, domains, neighbours) and runs the chosen method to completion, recording one trace event per state change: assign, prune, restore, unassign, back, arc and hop.
 3. The result (solved flag, solution, stats, trace, cap flag) returns; the chips fill with the final counters.
 4. Replay begins: each timer tick applies a batch of events (the batch size adapts to the trace length so every run takes roughly the same time) and the canvas repaints from the reconstructed state.
 5. At the end the status chip settles (solved / unsolved / budget cap), and if the trace outgrew the 10,000-event window, the playback says so.
