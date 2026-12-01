@@ -1,0 +1,9 @@
+.video/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+.DS_Store
+*.log
+assets/fonts/*.woff2
+index.html
