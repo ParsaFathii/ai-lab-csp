@@ -1,0 +1,69 @@
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install recording dependencies
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+
+      - name: Build the self-contained page
+        run: python -I scripts/build.py
+
+      - name: Record media from the real page
+        run: python -I scripts/tools.py record
+
+      - name: Commit recorded media if changed
+        run: |
+          git config user.name "Parsa Fathi"
+          git config user.email "158841099+ParsaFathii@users.noreply.github.com"
+          git add docs/media
+          if git diff --cached --quiet; then
+            echo "media unchanged"
+          else
+            git commit -m "docs: refresh recorded media from the live page"
+            git push
+          fi
+
+      - uses: actions/configure-pages@v6
+        with:
+          enablement: true
+
+      - name: Assemble site
+        run: |
+          mkdir -p _site
+          cp index.html _site/
+          cp -r docs _site/docs
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v5
